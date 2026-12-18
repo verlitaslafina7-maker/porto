@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --bg-baby-pink: #ffe4ef;
+  --accent-barbie: #e0218a;
+  --accent-barbie-dark: #c41877;
+  --pink-soft: #ffb3d1;
+  --surface-white: #ffffff;
+  --accent-baby-blue: #bfe3f7;
+  --text-plum: #4a2040;
+  --text-plum-muted: #6e4163;
+}
+
+@theme inline {
+  --color-baby-pink: #ffe4ef;
+  --color-barbie: #e0218a;
+  --color-barbie-dark: #c41877;
+  --color-pink-soft: #ffb3d1;
+  --color-baby-blue: #bfe3f7;
+  --color-plum: #4a2040;
+  --color-plum-muted: #6e4163;
+  --font-script: "Pacifico", cursive;
+  --font-display: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-baby-pink);
+  color: var(--text-plum);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-baby-pink);
+  color: var(--text-plum);
+  overflow-x: hidden;
+  /* Pola bunga garis tipis sangat lembut (opacity ~18–22%, warna senada pink & putih) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(28 30)' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.3'%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%23ffb3d1' fill-opacity='0.35'/%3E%3Cellipse cx='0' cy='-7.5' rx='3.2' ry='4.8'/%3E%3Cellipse cx='7.2' cy='-2.3' rx='3.2' ry='4.8' transform='rotate(72 7.2 -2.3)'/%3E%3Cellipse cx='4.4' cy='6.1' rx='3.2' ry='4.8' transform='rotate(144 4.4 6.1)'/%3E%3Cellipse cx='-4.4' cy='6.1' rx='3.2' ry='4.8' transform='rotate(-144 -4.4 6.1)'/%3E%3Cellipse cx='-7.2' cy='-2.3' rx='3.2' ry='4.8' transform='rotate(-72 -7.2 -2.3)'/%3E%3C/g%3E%3Cg transform='translate(92 84)' stroke='%23e0218a' stroke-opacity='0.14' stroke-width='1.15'%3E%3Ccircle cx='0' cy='0' r='2' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cellipse cx='0' cy='-6.5' rx='2.6' ry='4'/%3E%3Cellipse cx='6.2' cy='-2' rx='2.6' ry='4' transform='rotate(72 6.2 -2)'/%3E%3Cellipse cx='3.8' cy='5.2' rx='2.6' ry='4' transform='rotate(144 3.8 5.2)'/%3E%3Cellipse cx='-3.8' cy='5.2' rx='2.6' ry='4' transform='rotate(-144 -3.8 5.2)'/%3E%3Cellipse cx='-6.2' cy='-2' rx='2.6' ry='4' transform='rotate(-72 -6.2 -2)'/%3E%3C/g%3E%3Ccircle cx='88' cy='24' r='1.6' fill='%23ffffff' fill-opacity='0.5'/%3E%3Ccircle cx='24' cy='92' r='1.5' fill='%23e0218a' fill-opacity='0.14'/%3E%3Cpath d='M58 58l1.5 3.5L63 63l-3.5 1.5L58 68l-1.5-3.5L53 63l3.5-1.5z' stroke='%23ffffff' stroke-opacity='0.42' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Studio card elevation (single-level soft shadow) */
+.studio-card {
+  background-color: var(--surface-white);
+  box-shadow: 0 10px 28px -12px rgba(74, 32, 64, 0.14), 0 2px 8px -2px rgba(224, 33, 138, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 16px 34px -14px rgba(74, 32, 64, 0.18), 0 4px 12px -2px rgba(224, 33, 138, 0.14);
+}
+
+.studio-card-static {
+  background-color: var(--surface-white);
+  box-shadow: 0 10px 28px -12px rgba(74, 32, 64, 0.14), 0 2px 8px -2px rgba(224, 33, 138, 0.08);
+}
+
+/* Accessible focus ring */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--accent-barbie);
+  outline-offset: 3px;
+}
+
+/* Gentle floating motion for studio props */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--prop-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--prop-rot, 0deg) + 2deg));
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-soft 8s ease-in-out infinite;
+}
+
+/* Palette modal pop-in (~300ms) */
+@keyframes palette-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-palette-in {
+  animation: palette-pop-in 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-in {
+  animation: backdrop-fade-in 240ms ease-out forwards;
+}
+
+/* Progressive SVG arrow drawing for relationship map */
+.relation-path {
+  stroke-dasharray: var(--path-len, 320);
+  stroke-dashoffset: var(--path-len, 320);
+  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.relation-path-visible {
+  stroke-dashoffset: 0;
+}
+
+.relation-arrow-head {
+  opacity: 0;
+  transition: opacity 320ms ease-out;
+}
+
+.relation-arrow-head-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-soft,
+  .animate-float-slow,
+  .animate-palette-in,
+  .animate-backdrop-in {
+    animation: none !important;
+  }
+
+  .studio-card,
+  .studio-card:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .relation-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .relation-arrow-head {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

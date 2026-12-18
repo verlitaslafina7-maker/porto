@@ -1,0 +1,6 @@
+{
+  "name": "Everlyn — Seni · Gerak · Cahaya",
+  "description": "Portofolio pribadi satu halaman Everlyn, mahasiswi Ilmu Komunikasi, dengan tema studio lukis ala Barbie yang ceria, feminin, dan rapi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
